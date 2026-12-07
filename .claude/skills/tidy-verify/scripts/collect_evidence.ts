@@ -40,7 +40,19 @@ async function main(args: string[]): Promise<number> {
     cfg.taskMemoryReserveMb * 1024 * 1024,
     cfg.exiftoolMemMb * 1024 * 1024,
   );
-  const { cards, failures, warnings } = await collectCards(review, srcRoot, limit, (cmd) => spawnRunner([bin, ...cmd]));
+  // Windows 命令行参数经 ANSI 码页转码，emoji 等文件名会损坏；
+  // 与抽取管线一致，路径走 argfile 并显式 -charset filename=utf8。
+  let argSeq = 0;
+  const { cards, failures, warnings } = await collectCards(review, srcRoot, limit, async (cmd) => {
+    const argPath = workPath(cfg, `ev-args-${argSeq++}.txt`);
+    const filePath = cmd[cmd.length - 1].replaceAll("\\", "/");
+    await Bun.write(argPath, filePath + "\n");
+    try {
+      return await spawnRunner([bin, "-charset", "filename=utf8", ...cmd.slice(0, -1), "-@", argPath]);
+    } finally {
+      await Bun.file(argPath).delete();
+    }
+  });
   for (const w of warnings) {
     console.error(`exiftool 警告 path=${w.path} stderr=${w.err}`);
   }
