@@ -2,7 +2,7 @@
 
 ## justfile 与 MSVC
 
-- 命令入口见根 `CLAUDE.md`，recipe 步骤以 justfile 为准，文档不复制。新增或修改命令时更新根 `CLAUDE.md`。
+- 命令入口见根 `AGENTS.md`，recipe 步骤以 justfile 为准，文档不复制。新增或修改命令时更新根 `AGENTS.md`。
 - `rust-toolchain.toml` 把项目默认工具链固定为 rolling `nightly`（components：rustfmt、clippy、llvm-tools），禁止日期版；fmt/check/lint/build/test/cov 显式 `+nightly`，`build-release` 显式 `+stable`。
 - 日常 build/test/lint/cov 使用 nightly + dev；普通 target 与 coverage target 保持隔离。cov 已含全量 nextest，coverage 必须独占运行。
 - build/check/lint/test 共用同一 RUSTFLAGS 与 dev profile，第三方依赖产物完全共享；coverage 因插桩标志必须独立 target，不与 dev 产物混用。

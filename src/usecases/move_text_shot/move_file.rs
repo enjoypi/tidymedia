@@ -75,7 +75,7 @@ fn log_move_dry_run(src: &str, dst: &str) {
 /// fast-path（`LocalBackend` 是 `fs::rename` 同卷原子 / 跨卷 fallback）；否则走
 /// `entities::backend::stream_copy` 单点 + `remove_file`（跨 scheme 或跨实例）。
 /// `mkdir_cache` 用 contains+insert 惯用模式：命中即 skip，未命中真调 `mkdir_p` 后再 insert，
-/// 避免「首次 `mkdir_p` 失败后 cache 已污染」陷阱（CLAUDE.md）。
+/// 避免「首次 `mkdir_p` 失败后 cache 已污染」陷阱（AGENTS.md）。
 pub(super) fn do_move_file(
     src_backend: &Arc<dyn Backend>,
     src_loc: &Location,

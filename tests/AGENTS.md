@@ -2,10 +2,10 @@
 
 ## 门禁与组织
 
-- 日常命令使用根 `CLAUDE.md` 的 just 入口。
+- 日常命令使用根 `AGENTS.md` 的 just 入口。
 - 覆盖率门禁为 Windows 与 macOS 双平台各自 `just cov`，branch、region、function、line 均为 100%；先消除 branch miss，再处理 region。
-- 跑测器固定为 nextest，其「每测试独立进程」是测试套件的成立前提：`set_env_var`/`remove_env_var` 的 SAFETY 注释、`usecases::config` 的 `once` + `Box::leak` 进程级单例都依赖它。不得为提速把 cov 跑测切成 `cargo test`（实测 lib 174〜220 个失败，详见 `tools/CLAUDE.md`）。
-- 覆盖率排除只认 `tools/cov.ts` 的逐文件精确清单，维护规则见 `tools/CLAUDE.md`；禁止按目录或 `tract_*`、`_real`、`_io` 等后缀排除，禁止 `coverage(off)` 及其 `cfg_attr` 形式。
+- 跑测器固定为 nextest，其「每测试独立进程」是测试套件的成立前提：`set_env_var`/`remove_env_var` 的 SAFETY 注释、`usecases::config` 的 `once` + `Box::leak` 进程级单例都依赖它。不得为提速把 cov 跑测切成 `cargo test`（实测 lib 174〜220 个失败，详见 `tools/AGENTS.md`）。
+- 覆盖率排除只认 `tools/cov.ts` 的逐文件精确清单，维护规则见 `tools/AGENTS.md`；禁止按目录或 `tract_*`、`_real`、`_io` 等后缀排除，禁止 `coverage(off)` 及其 `cfg_attr` 形式。
 - 判断存量 miss 归属时，用相同 filter 对照未修改基线；平台固有缺口不得通过降低门禁掩盖。
 - 单元测试外置为 `#[cfg(test)] #[path = "X_yyy_tests.rs"] mod yyy_tests;`。多份测试共享 helper 放 `<mod>_tests_common.rs`，在主模块顶层挂载，不嵌套 `mod tests {}` 后误用相对 `#[path]`。
 - 集成测试的 `tests/<name>.rs` 是 root binary，子目录文件用 root 的 `#[path]` 装配，不作为独立 binary。

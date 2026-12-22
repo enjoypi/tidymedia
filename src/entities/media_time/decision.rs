@@ -1,4 +1,4 @@
-// src/CLAUDE.md「media_time 与容器解析」：判定结果的完整字段。
+// src/AGENTS.md「media_time 与容器解析」：判定结果的完整字段。
 
 use chrono::DateTime;
 use chrono::FixedOffset;

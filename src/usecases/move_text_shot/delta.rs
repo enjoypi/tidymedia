@@ -67,7 +67,7 @@ pub(super) fn reduce_delta(mut a: SourceDelta, b: SourceDelta) -> SourceDelta {
 
 /// 单文件失败：warn 一条结构化日志 + 计入 `delta.errors`（受 `ERRORS_SOFT_CAP` 软上限
 /// 保护;merge 阶段超上限时置 `errors_truncated=true`）。级别用 `warn!` 而非 `error!`：
-/// 单文件失败 continue 不中断主流程，符合 CLAUDE.md `map_and_log` 分级哲学
+/// 单文件失败 continue 不中断主流程，符合 AGENTS.md `map_and_log` 分级哲学
 /// （NotFound/AlreadyExists → debug!，其余可预期业务错误 → warn!）。
 pub(super) fn record_failure(delta: &mut SourceDelta, path: String, e: &io::Error) {
     let msg = e.to_string();

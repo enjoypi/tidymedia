@@ -5,7 +5,7 @@ use serde_derive::Serialize;
 use crate::usecases::report::ReportError;
 
 /// move-text-shot 操作报告。各计数维度互不重叠：`scanned` = walk 触达 entry 总数
-/// （File + Dir + Other，与 `CopyReport` 口径一致，CLAUDE.md 同步检查点）；
+/// （File + Dir + Other，与 `CopyReport` 口径一致，AGENTS.md 同步检查点）；
 /// `image_files` = size ≤ `max_image_bytes` 且 MIME sniff 命中 image 的文件数；
 /// `ocr_hits` = detector 判命中数；`moved` = 实际搬移数（含 `dry_run` would-move
 /// 与 `deduplicated` 幂等 skip 后删源）；`failed` = 报错数。

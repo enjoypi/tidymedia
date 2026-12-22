@@ -31,7 +31,7 @@ impl Backend for LocalBackend {
         let path = local_path(loc)?;
         // 必须用 try_exists：path.exists() 把 PermissionDenied 等 IO 错误吞成 false，
         // 让 naming::generate_unique_name 误判目标不存在 → open_write 覆盖现有文件，
-        // move 模式下源随后被删即永久数据丢失（src/CLAUDE.md「URI、路径与 Backend」）。
+        // move 模式下源随后被删即永久数据丢失（src/AGENTS.md「URI、路径与 Backend」）。
         path.as_std_path().try_exists()
     }
 

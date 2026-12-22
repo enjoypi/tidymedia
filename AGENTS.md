@@ -1,4 +1,4 @@
-@~/.claude/CLAUDE.md
+@~/.claude/AGENTS.md
 
 # tidymedia 开发上下文
 
@@ -23,7 +23,7 @@
 15. 测试与业务代码分文件
 16. 不自行新建 git branch 或 worktree
 17. git commit message 单行、少于 128 个 UTF-8 字符、不含 Co-Authored-By 等签名，格式 [TASK-ID ]type: 业务描述，type ∈ build/chore/ci/docs/feat/fix/perf/refactor/revert/style/test，TASK-ID 由用户提供或取自最近 git log，没有则留空
-18. 可复用的规则、原则、坑尽快写进对应领域的 CLAUDE.md（与既有规则去重合并，单个 CLAUDE.md 少于 256 行），不记入 TODO.md 或 MEMORY；一次性规则丢弃
+18. 可复用的规则、原则、坑尽快写进对应领域的 AGENTS.md（与既有规则去重合并，单个 AGENTS.md 少于 256 行），不记入 TODO.md 或 MEMORY；一次性规则丢弃
 19. TODO.md 是任务清单，任务完成即删除
 20. Plan 定稿后把 ~/.claude/plans/<name>.md 移到当前项目目录，无需确认。Plan 完成后删除
 21. 新建文档（.md .rst .adoc .txt 等）先征得用户同意
@@ -55,9 +55,9 @@
 
 ## 规则索引
 
-- 修改 Rust 架构、算法、CLI、backend 或配置：阅读 `src/CLAUDE.md`。
-- 修改测试、fixture 或覆盖率断言：阅读 `tests/CLAUDE.md`。
-- 修改 Bun 脚本、模型准备或性能采集：阅读 `scripts/CLAUDE.md`。
-- 修改 justfile、MSVC 环境或覆盖率工具：阅读 `tools/CLAUDE.md`。
+- 修改 Rust 架构、算法、CLI、backend 或配置：阅读 `src/AGENTS.md`。
+- 修改测试、fixture 或覆盖率断言：阅读 `tests/AGENTS.md`。
+- 修改 Bun 脚本、模型准备或性能采集：阅读 `scripts/AGENTS.md`。
+- 修改 justfile、MSVC 环境或覆盖率工具：阅读 `tools/AGENTS.md`。
 - 用户能力和非技术验收要求见 `docs/requirements.md`；用户操作以 `README.md` 为准。
 - 归档前对账、时间写回及经确认后的正式移动使用 `/tidy-verify`，流程以 `.claude/skills/tidy-verify/SKILL.md` 为准。

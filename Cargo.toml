@@ -6,7 +6,7 @@ edition = "2024"
 [lib]
 crate-type = ["rlib"]
 
-# 业务关键 dep 使用 caret 主版本约束，规则见 src/CLAUDE.md「Rust 与依赖陷阱」。
+# 业务关键 dep 使用 caret 主版本约束，规则见 src/AGENTS.md「Rust 与依赖陷阱」。
 [dependencies]
 camino = { version = "1.2", features = ["serde1"] }
 cfb = "0.7"

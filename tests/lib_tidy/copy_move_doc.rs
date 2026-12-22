@@ -211,7 +211,7 @@ fn copy_doc_dry_run_does_not_write() {
     );
 }
 
-// CLAUDE.md 强制：新增子命令 MUST 有 `run_cli([...])` 字符串形式 e2e。
+// AGENTS.md 强制：新增子命令 MUST 有 `run_cli([...])` 字符串形式 e2e。
 // 显式模板避开 {category}（不构造分类器 → 不依赖模型文件）。
 #[test]
 fn run_cli_copy_doc_string_form() {
